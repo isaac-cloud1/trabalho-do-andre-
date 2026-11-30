@@ -300,7 +300,11 @@ app.use((req, res) => {
     });
 });
 
-// Iniciar servidor
-app.listen(PORT, () => {
-    console.log(`FinanceControl API rodando em http://localhost:${PORT}`);
-});
+// Exportar aplicação para a Vercel
+module.exports = app;
+pwd
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`FinanceControl API rodando em http://localhost:${PORT}`);
+    });
+}
