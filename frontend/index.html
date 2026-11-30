@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceControl | Controle Financeiro</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="auth-screen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <div class="logo-icon">F</div>
+            <h2>Finance<span>Control</span></h2>
+        </div>
+
+        <div id="login-area">
+            <h1>Bem-vindo!</h1>
+            <p class="auth-description">
+                Entre na sua conta para gerenciar suas finanças.
+            </p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="Seu e-mail"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password"
+                        placeholder="Sua senha" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn-primary auth-submit">
+                    Entrar
+                </button>
+            </form>
+
+            <button type="button" id="show-register" class="auth-link">
+                Criar uma conta
+            </button>
+
+            <button type="button" id="show-recovery" class="auth-link">
+                Esqueci minha senha
+            </button>
+        </div>
+
+        <div id="register-area" class="hidden">
+            <h1>Criar conta</h1>
+            <p class="auth-description">
+                Cadastre-se para começar a controlar suas finanças.
+            </p>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-email">E-mail</label>
+                    <input type="email" id="register-email"
+                        placeholder="Seu e-mail" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Senha</label>
+                    <input type="password" id="register-password"
+                        placeholder="Crie uma senha" minlength="6"
+                        autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirmar senha</label>
+                    <input type="password" id="register-confirm-password"
+                        placeholder="Digite a senha novamente" minlength="6"
+                        autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn-primary auth-submit">
+                    Criar conta
+                </button>
+            </form>
+
+            <button type="button" id="back-login" class="auth-link">
+                Voltar para o login
+            </button>
+        </div>
+
+        <div id="recovery-area" class="hidden">
+            <h1>Recuperar senha</h1>
+            <p class="auth-description">
+                Informe seu e-mail para receber o link de recuperação.
+            </p>
+
+            <form id="recovery-form">
+                <div class="form-group">
+                    <label for="recovery-email">E-mail</label>
+                    <input type="email" id="recovery-email"
+                        placeholder="Seu e-mail" required>
+                </div>
+
+                <button type="submit" class="btn-primary auth-submit">
+                    Enviar link
+                </button>
+            </form>
+
+            <button type="button" id="back-login-2" class="auth-link">
+                Voltar para o login
+            </button>
+        </div>
+
+        <div id="auth-message" class="auth-message"></div>
+    </div>
+</section>
+
+<!-- ================= APLICATIVO ================= -->
+<div id="app-container" class="container hidden">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <h2>Finance<span>Control</span></h2>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="#dashboard" class="menu-item active" data-section="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#transactions" class="menu-item" data-section="transactions">
+                <span>↔</span> Movimentações
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div class="avatar" id="user-avatar">U</div>
+                <div class="user-details">
+                    <strong id="user-name">Usuário</strong>
+                    <small>Controle pessoal</small>
+                </div>
+            </div>
+
+            <button type="button" id="logout-button" class="logout-button">
+                Sair da conta
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Bem-vindo ao seu controle financeiro!</p>
+            </div>
+
+            <button class="btn-primary" id="open-modal">
+                + Nova movimentação
+            </button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="cards">
+
+                <div class="card balance-card">
+                    <div class="card-header">
+                        <span>Saldo total</span>
+                        <div class="card-icon">💰</div>
+                    </div>
+                    <h2 id="total-balance">R$ 0,00</h2>
+                    <small>Receitas - Despesas</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>Total de receitas</span>
+                        <div class="card-icon green">↗</div>
+                    </div>
+                    <h2 id="total-income" class="green-text">R$ 0,00</h2>
+                    <small>Entradas financeiras</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>Total de despesas</span>
+                        <div class="card-icon red">↘</div>
+                    </div>
+                    <h2 id="total-expense" class="red-text">R$ 0,00</h2>
+                    <small>Saídas financeiras</small>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Movimentações recentes</h2>
+                    <p>Acompanhe suas últimas movimentações.</p>
+                </div>
+
+                <button class="btn-outline" id="see-all">
+                    Ver todas
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recent-transactions">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Carregando movimentações...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MOVIMENTAÇÕES -->
+        <section id="transactions" class="page-section hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Todas as movimentações</h2>
+                    <p>Gerencie suas receitas e despesas.</p>
+                </div>
+
+                <button class="btn-primary" id="open-modal-2">
+                    + Adicionar
+                </button>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="search"
+                    placeholder="Buscar movimentação...">
+
+                <select id="filter-type">
+                    <option value="all">Todos os tipos</option>
+                    <option value="income">Receitas</option>
+                    <option value="expense">Despesas</option>
+                </select>
+
+                <select id="filter-category">
+                    <option value="all">Todas as categorias</option>
+                    <option value="Salário">Salário</option>
+                    <option value="Alimentação">Alimentação</option>
+                    <option value="Moradia">Moradia</option>
+                    <option value="Transporte">Transporte</option>
+                    <option value="Lazer">Lazer</option>
+                    <option value="Saúde">Saúde</option>
+                    <option value="Educação">Educação</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="all-transactions">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Carregando movimentações...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            FinanceControl © 2026 - Sistema de Controle Financeiro
+        </footer>
+    </main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-overlay hidden" id="transaction-modal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modal-title">Nova movimentação</h2>
+                <p>Preencha os dados abaixo.</p>
+            </div>
+
+            <button class="close-modal" id="close-modal">×</button>
+        </div>
+
+        <form id="transaction-form">
+            <input type="hidden" id="transaction-id">
+
+            <div class="form-group">
+                <label for="description">Descrição</label>
+                <input type="text" id="description"
+                    placeholder="Ex: Salário mensal" maxlength="150" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="amount">Valor (R$)</label>
+                    <input type="number" id="amount" placeholder="0,00"
+                        min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Tipo</label>
+                    <select id="type" required>
+                        <option value="income">Receita</option>
+                        <option value="expense">Despesa</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="category">Categoria</label>
+                    <select id="category" required>
+                        <option value="Salário">Salário</option>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Moradia">Moradia</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Data</label>
+                    <input type="date" id="date" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-outline" id="cancel-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primary" id="save-button">
+                    Salvar movimentação
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./java.js"></script>
+
+</body>
+</html>
